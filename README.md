@@ -18,7 +18,7 @@ where $E(p,q)$ denotes the sum of the partial quotients in the regular continued
 
 ## Contents and Future Releases
 
-This repository contains the manuscript presenting the proposed proof of the general conjecture, together with an earlier paper addressing the special case $L(p,1)$.
+This repository contains the manuscript presenting the proposed proof of the general conjecture, together with an earlier paper addressing the special case $L(p,1)$. Major mathematical proof, paper editing and computational code are done by Codex.
 
 A complete formalization in **Lean 4** is currently under development and compilation. The formalization will be made publicly available upon completion.
 
