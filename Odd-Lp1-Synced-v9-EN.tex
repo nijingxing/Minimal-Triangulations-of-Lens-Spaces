@@ -1,0 +1,794 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,tikz,fancyhdr}
+\usepackage{fontspec}
+\definecolor{ink}{HTML}{20262D}
+\definecolor{jade}{HTML}{00796B}
+\definecolor{rust}{HTML}{A33F19}
+\setlength{\emergencystretch}{3em}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[2]
+\raggedbottom
+\theoremstyle{definition}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}[section]
+\newtheorem{prop}[lem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\sg}{\operatorname{sign}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Sp}{\operatorname{span}}
+\newcommand{\ov}{\overline}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Lv}{\mathcal L}
+\newcommand{\A}{\mathcal A}
+\newcommand{\wk}{\operatorname{wd}}
+\newcommand{\prg}[1]{\par\smallskip\noindent{\bfseries\color{ink}#1}\enspace}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\definecolor{refblue}{HTML}{164C70}
+\usepackage[unicode,colorlinks=true,linkcolor=refblue,citecolor=refblue,
+  urlcolor=refblue,bookmarksnumbered=true,bookmarksopen=false,
+  pdfdisplaydoctitle=true,pdfstartview=FitH]{hyperref}
+\hypersetup{pdftitle={Minimal triangulations of odd-order lens spaces L(p,1) and a signature bound for L(p,q)},pdfauthor={},
+  pdfsubject={Odd-order lens spaces and signature bounds},pdfkeywords={Lens spaces, layered triangulations, signatures, face pairing graphs},
+  pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Odd-order lens spaces and signature bounds}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parindent}{1.25em}
+\clubpenalty=6500
+\widowpenalty=6500
+\displaywidowpenalty=3000
+\setlength{\abovecaptionskip}{6pt}
+\setlength{\belowcaptionskip}{3pt}
+\begin{document}
+\thispagestyle{plain}
+\newcommand{\rad}{\operatorname{rad}}
+
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Eq}{\mathcal E}
+\newcommand{\eph}{\varepsilon}
+\newcommand{\Dlt}{\mathcal D}
+\newcommand{\vv}{\mathcal V}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ddim}{\dim_{\C}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\volsign}{\operatorname{sig}}
+\newcommand{\nset}{\mathcal N}
+\newcommand{\Zp}{\Z/p\Z}
+\newcommand{\imag}{\operatorname{Im}}
+\newcommand{\real}{\operatorname{Re}}
+\newcommand{\expo}{\mathrm e}
+\tikzset{solidline/.style={line width=.95pt,ink},arcA/.style={line width=1.35pt,jade},arcB/.style={line width=1.2pt,rust,dashed},pt/.style={circle,inner sep=1.8pt,fill=ink}}
+\pdfbookmark[0]{Minimal triangulations of odd-order lens spaces L(p,1) and a signature bound for L(p,q)}{title}
+\begin{center}
+{\LARGE\bfseries Minimal triangulations of odd-order lens spaces\par}
+\vspace{1pt}
+{\LARGE\bfseries \(\boldsymbol{L(p,1)}\) and a signature bound for \(\boldsymbol{L(p,q)}\)\par}
+\vspace{9pt}
+{\small Preprint \quad Version 9\quad 19 December 2026\par}
+\end{center}
+\medskip
+\begin{list}{}{\setlength{\leftmargin}{1.5em}\setlength{\rightmargin}{1.5em}}
+\item[]\small
+\noindent\textbf{Abstract}\quad
+We give a proof that for every odd \(p\ge5\), the least number of tetrahedra in a triangulation of \(L(p,1)\) is \(p-3\), and that the minimizer is unique up to combinatorial isomorphism. A signed form on triangular faces gives two comparison signatures. Their difference has absolute value \(2p-5\) on a fundamental ball and is at most \(2(t+1)-1\) on a one-vertex triangulation with \(t\) tetrahedra. Equality constrains the face pairing graph. For general odd order we obtain a finite sum bound with an equality criterion and evaluate it on several families. The argument uses no asymptotic threshold. This draft awaits independent verification.
+
+\smallskip
+\noindent\textbf{Keywords.}\quad Lens spaces, layered triangulations, signatures, face pairing graphs.
+\end{list}
+\pdfbookmark[1]{\contentsname}{toc}
+\tableofcontents
+\clearpage
+
+\section*{Background and previous results}
+\addcontentsline{toc}{section}{Background and previous results}
+The layered construction of Jaco and Rubinstein converts diagonal exchanges on a torus into tetrahedra \cite[\S6]{Lay}. For $L(p,1)$ the continued fraction has a single partial quotient, $p$. When $p\ge4$ the resulting count is $p-3$. Two questions remain for an arbitrary triangulation of the same space. Can it have fewer tetrahedra? If it has exactly $p-3$, must it be combinatorially isomorphic to the layered one? These are the two assertions of \cite[Conjecture~4]{JRT} in this family.
+
+The distinction is particularly relevant for odd order. The theorem of Jaco, Rubinstein, and Tillmann for $L(2n,1)$, $n\ge2$, settles both questions in that range \cite[Theorem~1]{JRT}. Hobkirk and Spreer determined the minimum for $L(3n,1)$, $n\ge2$, using folded surfaces representing classes with coefficients in $\mathbb Z/3\mathbb Z$ \cite[Theorem~1.1]{HS}. Lackenby and Purcell bounded the complexity of general lens spaces up to a universal multiplicative factor \cite[Theorem~1.1]{LP}. For odd-order $L(p,1)$ the signature estimate proposed here aims to give the exact integer bound and to retain information about equality.
+
+\section{The problem and the main statements}
+A triangulation is a finite collection of abstract tetrahedra with their triangular faces paired by affine maps so that the quotient is the given closed PL three-manifold. Self-adjacency and repeated edge names in a triangle are allowed. We count occurrences before identification. Write \(c(Y)\) for the least number of tetrahedra. In particular we use this convention even for small manifolds where spine complexity differs.
+
+Write \(\zeta=\expo^{2\pi\ii/p}\). For \(0<q<p\) coprime to \(p\), take \(L(p,q)\) to be the quotient of \(S^3\subset\C^2\) by the generator \(g(z,w)=(\zeta z,\zeta^q w)\). Interchanging coordinates and conjugating one coordinate allow \(q\mapsto q^{-1}\) and \(q\mapsto -q\) when orientation is disregarded. A layered triangulation is built by layering tetrahedra on a solid torus and folding its two boundary triangles together. Layering replaces one diagonal of the boundary by the other.
+
+For \(p>3\) put \(t_L=E(p,q)-3\), where \(E\) is the sum of the partial quotients of \(p/q\), including the integer part. The standard minimal layered triangulation has \(t_L\) tetrahedra and is unique within the layered class \cite[\S6, discussion preceding Proposition 6.4]{Lay}, \cite[Introduction and \S\S2.2--2.5]{JRT}. The Jaco--Rubinstein conjecture asks for minimality and uniqueness among all triangulations in this range \cite[Conjecture 4]{JRT}. For \(q=1\), Jaco, Rubinstein and Tillmann treat even \(p\ge4\) \cite[Theorem 1]{JRT}. Hobkirk and Spreer obtain the lower bound for multiples of three with \(p\ge6\) \cite{HS}.
+
+\begin{thm}\label{main}
+For every odd \(p\ge5\), \(c(L(p,1))=p-3\). Every minimizing triangulation is combinatorially isomorphic to the standard minimal layered triangulation.
+\end{thm}
+\begin{thm}\label{families}
+For odd \(p\ge5\) and coprime parameters,
+\[
+ c(L(p,2))=(p-3)/2,\qquad c(L(p,3))=\lfloor p/3\rfloor.
+\]
+Both minimizers are unique. For even \(q\ge4\) and odd \(L\ge3\),
+\[
+ c(L(qL+1,q))=L+q-3,\qquad c(L(qL-1,q))=L+q-4 .
+\]
+The plus family also has a unique minimizer. Each uniqueness assertion identifies the standard minimal layered triangulation.
+\end{thm}
+\prg{Counting the layers.} We recall the calculation to clarify where minimality \emph{within} the layered class enters. Extend \(E(x,y)\) to unordered coprime nonnegative pairs by counting single subtractions down to \(\{1,0\}\). For fixed \(p\), \(E(p,q)\) is unchanged under \(q\mapsto p-q\), since the first subtraction gives the same unordered pair. It is also unchanged under inversion modulo \(p\). Indeed the product of the symmetric continued fraction matrices \(\left(\begin{smallmatrix}n&1\\1&0\end{smallmatrix}\right)\) has first column \((p,q)^t\) and determinant \(\pm1\). Transposing reverses the factors and replaces \(q\) by a signed inverse. A terminal one may be combined with the preceding term without changing the sum. These operations cover the unoriented lens space classification \cite[Theorem 6.2 and Remark 6.5]{Mn}.
+
+The meridian meets the boundary edges of a layered solid torus in the triple \(\{x,y,x+y\}\). The initial triple is \(\{1,2,3\}\). A diagonal exchange keeps two labels and interchanges their sum and absolute difference \cite[\S\S2.2--2.4]{JRT}. Thus \(E(x,y)\) increases by at most one per layer. Indeed the three possible neighboring pairs come from replacing a summand by the sum, or subtracting the smaller from the larger. This also holds at \(\{0,1,1\}\) and \(\{1,1,2\}\) by direct inspection. A torus with \(t\) tetrahedra therefore has \(E(x,y)\le t+1\).
+
+Folding along \(x\) gives \(L(x+2y,y)\), and folding along \(y\) interchanges the roles of \(x,y\). Folding along \(x+y\) gives \(L(|x-y|,x)\) \cite[\S2.3]{JRT}. The first two add two subtractions. In the third case one subtraction on \(\{x,y\}\) already produces \(|x-y|\) and the smaller entry, congruent to \(x\) modulo \(|x-y|\). Reducing the second parameter can only shorten the count. Thus \(E(p,q)\le t+3\). Conversely arrange \(0<q<p/2\), set \(x=p-2q,\ y=q\) and reverse the subtraction path from \(\{1,2\}\) to \(\{x,y\}\). It exists since \(p>3\) excludes \(x=y=1\). Each reverse step adds one layer. The fold along \(x\) now realizes \(E(x,y)-1=E(p,q)-3\) tetrahedra.
+
+\prg{Reading guide.} Sections \ref{faces}--\ref{tree} construct one integer in two ways. On a fundamental ball it is a Fourier sum. Cutting an arbitrary triangulation along faces gives another ball where the same integer is bounded by counting dimensions. Section \ref{equal} completes Theorem \ref{main}, with a small enumeration in Appendix \ref{small}. Sections \ref{general}--\ref{application} treat more general parameters. They are independent of the proof of Theorem \ref{main} after the common construction. The conjecture for arbitrary \(L(p,q)\) remains beyond the scope of these statements.
+
+\prg{The dimension count in advance.} With \(t\) tetrahedra, opening along all faces outside a dual tree leaves \(t+1\) face pairs. In the absence of repeated phases the two comparison forms can each use at most \(t+1\) directions. The second has at least one kernel direction, so together they can account for at most \(2(t+1)-1\) units of signature difference. Repeated phases demand subdivisions. The main counting problem is to recover that same bound after adding coordinates. We do so by finding a common isotropic space and calculating exactly how much of it is already in each radical.
+
+
+\section{A signed form on triangles}\label{faces}
+Give each vertex \(i\) of an oriented triangulated two-sphere a phase \(u_i\in S^1\). Adjacent vertices must have different phases. All vector spaces below are complex. A potential is an arbitrary vector of vertex values \(z_i\in\C\). On each face list the indices in counterclockwise order of their \emph{phases}, independent of the orientation of the sphere, and put
+\begin{equation}\label{ell}
+ \ell_f(z)=\frac{(u_j-u_k)z_i+(u_k-u_i)z_j+(u_i-u_j)z_k}
+ {\sqrt{|u_i-u_j|\,|u_j-u_k|\,|u_k-u_i|}}.
+\end{equation}
+The starting index is immaterial. Let \(\eph_f=1\) if the order agrees with the oriented face and \(-1\) otherwise. Use one coordinate per face, with Hermitian form \([x,y]=\sum_f\eph_f\bar x_f y_f\), conjugate linear in the first argument. A subspace is totally isotropic if all pairings on it vanish. We call a subspace \(A=A^\perp\) a Lagrangian.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.94,font=\small]
+\draw[solidline] (0,0) circle (1.15);
+\foreach \u/\k in {12/i,122/j,229/k}{
+\node[pt] at (\u:1.15) {};
+\node at (\u:1.54) {$u_{\k}$};}
+\draw[arcA,->] (27:.74) arc(27:110:.74);
+\draw[arcA,->] (137:.74) arc(137:218:.74);
+\foreach \xx/\ll/\rr/\ss in {4/i/j/+,8/j/i/-}{
+\begin{scope}[xshift=\xx cm]
+\draw[solidline] (-1.19,-.75)--(1.19,-.75)--(0,1.16)--cycle;
+\draw[arcA,->] (-.6,-.75)--(.54,-.75);
+\draw[arcA,->] (.94,-.35)--(.47,.40);
+\draw[arcA,->] (-.40,.52)--(-.86,-.22);
+\node[below] at (-1.19,-.75) {$\ll$};
+\node[below] at (1.19,-.75) {$\rr$};
+\node[above] at (0,1.16) {$k$};
+\node[font=\small] at (0,-.19) {$\ss1$};
+\end{scope}}
+\end{tikzpicture}
+\caption{Two orders on one face. The phase circle fixes the order in \eqref{ell}. Arrows on the triangles show the induced boundary order. Interchanging the bottom labels changes the sign in the form.}
+\end{figure}
+\begin{lem}\label{sphere}
+The map \(z\mapsto(\ell_f(z))_f\) has kernel \(z_i=A+B u_i\) and Lagrangian image \(M\). In particular the two signs occur equally often.
+\end{lem}
+\begin{proof}
+On a directed edge put
+\[
+ D_{ij}(z)=\tfrac12\cot\!\bigl(\tfrac12\arg(u_j/u_i)\bigr)|z_j-z_i|^2
+             -\imag(\bar z_i z_j).
+\]
+This is independent of the lift of the argument and changes sign upon reversal. Reading \(i,j,k\) now in \emph{boundary order}, we have
+\begin{equation}\label{stokes}
+ \eph_f|\ell_f(z)|^2=D_{ij}(z)+D_{jk}(z)+D_{ki}(z).
+\end{equation}
+For positive order rotate to \(u_i=1,\ u_j=\expo^{2\ii\alpha},\ u_k=\expo^{2\ii\beta}\) with \(0<\alpha<\beta<\pi\). Expanding \eqref{ell} by \(\expo^{2\ii x}-1=2\ii\expo^{\ii x}\sin x\) gives coefficients \((\cot\alpha-\cot\beta)/2\) and \((-\cot\alpha+\ii)/2\) at \(|z_i|^2\) and \(\bar z_i z_j\). These agree with the right side. Cycling and conjugating give all coefficients. Reversal negates both sides. On summing, each edge cancels. Polarization makes the image totally isotropic.
+
+Vanishing on one face is precisely affine interpolation in \(u\). Two distinct phases on a common edge force the same \(A,B\) on adjacent faces. Propagation proves the kernel assertion. With \(v\) vertices the sphere has \(2v-4\) faces, so the image has half the dimension. Nondegeneracy finishes the proof. The argument permits a cellulation by triangles with parallel edges, provided the edge adjacency of faces is connected.
+\end{proof}
+
+\section{Comparison of three Lagrangians}\label{linear}
+Let \(V\) have indices \((n,n)\), and let \(A,B,C\) be Lagrangians. On \(W=A\cap(B+C)\) write \(v=b+c\) with \(b\in B,c\in C\). Set
+\begin{equation}\label{comparison}
+ Q(v,v')=[b,c']/\ii,\qquad Q(v)=\imag[b,c],\qquad
+ \tau(A,B,C)=\volsign Q .
+\end{equation}
+Signature means the positive index minus the negative index. The ambiguity in the splitting lies in \(I=B\cap C\), orthogonal to both spaces. Since \([v,v']=0\), this is a well-defined Hermitian form with the indicated diagonal.
+
+\begin{lem}\label{radical}
+The radical \(R\) of \(Q\) and its domain satisfy
+\[
+ R=(A\cap B)+(A\cap C),\qquad \dim W=n-\dim I+\dim(A\cap I).
+\]
+For \(I_0\subset I\) the signature is unchanged by reducing in \(I_0^\perp/I_0\), replacing \(A\) by \(((A\cap I_0^\perp)+I_0)/I_0\) and \(B,C\) by their quotients. For a totally isotropic \(J\subset W\) with respect to \(Q\), the induced form on \(J^{\perp_Q}/(J+R)\) is nondegenerate of the same signature and dimension
+\begin{equation}\label{reduction}
+ \dim W-\dim R-2\bigl(\dim J-\dim(J\cap R)\bigr).
+\end{equation}
+\end{lem}
+\begin{proof}
+We have \(B+C=I^\perp\) and \(W^\perp=A+I\), which gives the dimension formula. The same count with \(I_0\) shows that the reduced \(A\) is half-dimensional and hence Lagrangian. The old \(W\) surjects onto the reduced domain since \(I_0\subset B+C\), and \(Q\) is the pullback. For \(I_0=I\) the reduced \(B,C\) are transverse. In that case \(W=A\), and \(v\in R\) implies \([b,c']=0\) for every \(v'\in A\). Thus \(b\in A^\perp=A\), and \(c\in A\) as well. The converse follows from \([v,v']=0\). The two intersections lift back to \(A\cap B,A\cap C\), giving the assertion in general.
+
+Write \(\bar J\) for the image of \(J\) in \(W/R\). For \(0\ne x\in\bar J\), choose \(y\) with \(Q(x,y)=1\) by nondegeneracy. Replacing \(y\) by \(y-\tfrac12Q(y,y)x\) makes \(y\) null and preserves the pairing. These two vectors span a plane of indices \((1,1)\). Extend \(x\) to a basis of \(\bar J\) and subtract a multiple of \(x\) from each remaining basis vector to put it in the orthogonal complement of the plane. Repetition leaves a summand isometric to \(\bar J^\perp/\bar J\). This proves \eqref{reduction} and explains the factor of two.
+\end{proof}
+
+\begin{lem}\label{four}
+\(\tau\) 
+is cyclically invariant, changes sign under transposition and satisfies
+\begin{equation}\label{fourterm}
+ \tau(A,B,C)+\tau(A,C,D)=\tau(B,C,D)+\tau(A,B,D).
+\end{equation}
+\end{lem}
+\begin{proof}
+On tuples \(x_j\in A_j\) with \(\sum_j x_j=0\), use \(H(x,y)=\sum_{a<b}[x_a,y_b]/\ii\). The diagonal terms of the double sum vanish and the full sum is zero. Thus \(H\) is Hermitian. Moving the first index to the end preserves it, since both contributions involving that index are zero. Reversing the order negates it. For three terms \((-v,b,c)\) this is the pullback of \eqref{comparison}.
+
+For \(A,B,C,D\) take the isotropic space of tuples \((u,0,-u,0)\) with \(u\in A\cap C\). Its orthogonal complement consists exactly of tuples with second entry in \(A+C\). Splitting that entry as a negative sum shows that this complement is the sum of the triple spaces \(ABC\) and \(ACD\), extended by zero. They are orthogonal since the cross term times \(\ii\) is \([a+b,c']+[a+b+c,d']=0\) for \((a,b,c,0),(a',0,c',d')\). Restriction to the complement preserves signature by the hyperbolic plane argument above. Pulling back by addition from the external direct sum therefore gives the left side of \eqref{fourterm}. One cyclic shift gives the right side.
+\end{proof}
+
+
+\section{Why the difference is invariant}\label{invar}
+Fix an oriented closed PL three-manifold \(Y\) and a finite-image character \(\chi:\pi_1Y\to S^1\). On the universal cover assign phases with \(u_{gi}=\chi(g)u_i\). Call an assignment admissible if the endpoints of every lifted edge have distinct phases. We will construct such a triangulation from any given input in Section \ref{tree}.
+
+Choose a lift of each tetrahedron. Use its oriented boundary in Lemma \ref{sphere}, taking the orthogonal sum over the blocks and denoting the sum of the images by \(M\). A face pair has two coordinates \(x,y\) of opposite signs. If the chosen copy of the second face has phases \(h u_i\) at the points corresponding to \(u_i\) on the first, then \(h\) is the character of the deck transformation taking the first lifted face to the second. Rotation preserves circular order. Transforming the potentials by \(h^l\) multiplies \eqref{ell} by \(h^{l+1}\). Consequently for integers \(l,d,r,s\) set
+\begin{equation}\label{defT}
+ N_l=\bigoplus_{\text{\rm pairs}}\{y=h^{l+1}x\},\qquad
+ \tau_l=\tau(M,N_l,N_{l+d}),\qquad \T_{r,s;d}=\tau_r-\tau_s .
+\end{equation}
+Each graph \(N_l\) is Lagrangian. Reversing the choice of first side inverts \(h\) and describes the same graph.
+
+\begin{prop}\label{inv}
+The integer \(\T_{r,s;d}\) is independent of lifts, admissible phases and admissible triangulation. Reversing orientation changes its sign.
+\end{prop}
+\begin{proof}
+\prg{Changing the lifts.} Let \(P\) multiply all coordinates of each block by the corresponding change of phase. It preserves \(M\), and \(N_l\) becomes \(P^{l+1}N_l\). Applying \(P^{-(l+1)}\) to the new triple leaves the third term as \(U N_{l+d}\) with \(U=P^d\). By \eqref{fourterm} the change in \(\tau_l\) is
+\[
+ \tau(M,N_{l+d},U N_{l+d})-\tau(N_l,N_{l+d},U N_{l+d}).
+\]
+The diagonal isometry \(T\) multiplying the second coordinate of each pair by its own \(h\) commutes with \(U\) and sends \(N_j\) to \(N_{j+1}\). Thus the second term is independent of \(l\). For the first, choose \(e>0\) with \(U^e=1\). Writing \(L=N_{l+d}\), use \(UM=M\) and telescope \eqref{fourterm} with first two entries \(M,L\) to get
+\[
+ e\,\tau(M,L,UL)=\sum_{j=0}^{e-1}\tau(M,U^jL,U^{j+1}L)
+              =\sum_{j=0}^{e-1}\tau(L,U^jL,U^{j+1}L).
+\]
+The last expression is independent of \(l\) by \(T\) again. This proves cancellation in the difference even though either signature may change.
+
+\prg{Replacing the inside of a ball.} Glue some distinct blocks along specified pairs to form an abstract ball, postponing every exterior identification. Choose lifts coherently in the ball, so internal transitions are one. The graph \(I_0\) on just the internal pairs lies in both comparison graphs and is half-dimensional in the internal coordinates. Lemma \ref{radical} removes these coordinates. Copy each boundary value to all corresponding corners and assign zero to interior vertices. Phases and potentials agree across every internal pair, so the outputs match. The reduced image thus contains the boundary image. Both are Lagrangian, hence equal. Unaffected blocks are orthogonal summands. Thus refilling the ball preserves the difference even when its boundary maps noninjectively to \(Y\).
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small,scale=.93]
+\foreach \xx/\flag in {0/0,6.6/1}{
+\begin{scope}[xshift=\xx cm]
+\coordinate (P) at (0,1.45);\coordinate (Q) at (0,-1.45);
+\coordinate (A) at (-1.6,0);\coordinate (B) at (.1,-.45);\coordinate (C) at (1.55,.15);
+\fill[jade!8] (P)--(A)--(B)--(C)--cycle;
+\fill[ink!7] (Q)--(A)--(B)--(C)--cycle;
+\draw[solidline] (P)--(A)--(Q)--(C)--cycle (P)--(B)--(Q) (A)--(B)--(C);
+\draw[solidline,densely dashed] (A)--(C);
+\ifnum\flag=0 
+\fill[rust!17] (A)--(B)--(C)--cycle;
+\draw[arcB] (A)--(B)--(C)--cycle;
+\node[rust] at (-.52,.36) {$h=1$};
+\fi
+\end{scope}}
+\draw[->,solidline] (2,0)--(4.6,0) node[midway,above] {$I_0^\perp/I_0$};
+\node[jade] at (7.09,.44) {$M_{\partial}$};
+\end{tikzpicture}
+\caption{Two tetrahedra sharing the dashed triangular face (left). The quotient removes the two copies of this face. Only the six exterior coordinates and their spherical image remain (right).}
+\label{ballfig}
+\end{figure}
+
+\prg{Refining a triangulation.} Keep the old phases and assign generic phases to all new vertex orbits of a prescribed PL subdivision. For endpoints in different orbits one need only avoid finitely many equalities of translated phases. If the endpoints of a subdivision edge coincide in the quotient, view them as distinct points of one old tetrahedron. The identifications carry the smallest old simplex containing the first point affinely onto that containing the second. If the total transition were one, corresponding corners would have equal phases. The four phases in the old tetrahedron are distinct, so each corner would correspond to itself. The affine map would be the identity on that simplex, a contradiction. Thus even endpoints in the same orbit have different phases.
+
+To keep every intermediate edge admissible, use the following sequence of ball replacements.
+\begin{enumerate}
+\item Cone each old tetrahedron from a temporary interior point. In the two cones on each paired face, replace the common base by a fan from a temporary face center and cone to both apices. Even for self-adjacency the two cones are distinct before exterior identifications.
+\item Each small tetrahedron now contains precisely one old edge occurrence. Glue the wedges around a given edge in link order only. The result is the join of a segment and a polygonal circle, a ball. The link alternates face centers and block centers, allowing a bigon. Subdivide the segment as prescribed and join to the same circle. The boundary stays fixed. The wedge sets for different edges are disjoint in tetrahedra.
+\item Each old face now has the desired boundary. In its double cone install the prescribed triangulated face, coned to both apices. Finally replace each old block interior by the prescribed one. Choose all temporary phases generically as well. In these operations every edge joins either admissible old endpoints or endpoints separated by a generic choice.
+\end{enumerate}
+At every step only the internal gluing just described is made before applying the ball argument. In particular repeated occurrences of an edge in one old block present separate wedges.
+
+\prg{Comparing phases on a common subdivision.} Two barycentric subdivisions give ordinary simplicial complexes. After the first, the vertices of each simplex represent cells of distinct dimensions, so its closure is embedded. The second is the order complex of these cells. By PL compatibility take a common subdivision \(K\). Apply the subdivision argument separately to extend both assignments to \(K\). They need not agree there. Subdivide \(K\) barycentrically once more, using the same generic phases at all new vertices for both assignments, avoiding both finite sets of forbidden values. Each new tetrahedron corresponds to a flag of a vertex, edge, face and tetrahedron, so it contains exactly one vertex of \(K\). Grouping by this vertex gives its closed star in the subdivision, a ball coned over its subdivided link sphere. These balls have disjoint interiors. Their boundaries contain only new vertices, where the two assignments agree. Ball replacement in each star now changes the first assignment to the second. Orientation reversal negates the ambient form without changing the subspaces.
+\end{proof}
+
+
+\section{Evaluation on a fundamental ball}\label{fourier}
+From here on \(p=2m+1\ge5\). Take \(a,d\) units modulo \(p\), choose \(\chi(g)=\zeta^a\), and let \(b,B\in\{1,\ldots,p-1\}\) satisfy \(qb\equiv a,\ B\equiv ad\pmod p\). For residues represented in \([0,p-1]\) define
+\begin{equation}\label{F}
+ F_h(j)=\begin{cases}
+ 0&j=0,h,\\
+ -1&0<j<h,\\
+ 1&h<j<p ,
+ \end{cases}
+ \qquad V_l=\sum_{j\in\Zp}F_b(j)F_B(qj-al).
+\end{equation}
+\begin{prop}\label{eval}
+Up to the overall orientation, \(\T_{r,s;d}=V_r-V_s\).
+\end{prop}
+\begin{proof}
+Realize \(S^3\) as the join of two circles with \(p\) edges each. The action advances by \(1,q\) steps. The join of a single edge \(PQ\) of the first circle with the entire second circle is a fundamental ball. Pair \(P,i,i+1\) with \(Q,i+q,i+q+1\). Set
+\[
+ u_i=\zeta^{bi},\qquad u_P=A,\qquad u_Q=\zeta^a A,\qquad
+ A\in S^1\setminus\langle\zeta\rangle .
+\]
+These phases are admissible. Orient the upper faces in the order \(P,i,i+1\). Write \(x_i\) for their outputs and \(y_i\) for the paired outputs divided by \(\zeta^a\). In the coordinates \((x,y)\) the ambient form is the difference of two copies of \(\langle x,x'\rangle_\eph=\sum_i\eph_i\bar x_i x'_i\) with the upper face signs, and \(N_l\) has equation \(y=\zeta^{al}x\).
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small,scale=.92]
+\foreach \X/\polelabel/\u/\v/\col in {0/P/i/{i+1}/jade,6/Q/{i+q}/{i+q+1}/rust}{
+\begin{scope}[xshift=\X cm]
+\foreach \j in {0,...,6}{\coordinate (E\j) at ({218+360*\j/7}:1.58);}
+\fill[\col!18] (0,0)--(E0)--(E1)--cycle;
+\draw[solidline] (E0)--(E1)--(E2)--(E3)--(E4)--(E5)--(E6)--cycle;
+\foreach \j in {0,...,6}{\draw[ink!65] (0,0)--(E\j);}
+\draw[very thick,\col] (0,0)--(E0)--(E1)--cycle;
+\node[fill=white,inner sep=1pt] at (0,0) {$\polelabel$};
+\node[below left] at (E0) {$\u$};\node[below] at (E1) {$\v$};
+\end{scope}}
+\draw[solidline,->] (1.95,0)--(4.02,0) node[midway,above] {$g$} node[midway,below] {$+q$};
+\end{tikzpicture}
+\caption{The two boundary discs, with a seven-edge equator for illustration. The second disc is rotated to align paired sectors. Indices increase in the same planar direction, so the induced orientations of the discs are opposite under the displayed matching.}
+\end{figure}
+
+Put \(u=\zeta^{al}\), \(\gamma=\pi B/p\) and \(v=u\expo^{2\ii\gamma}\). The two graphs are transverse. Their first components in the splitting of \((x,y)\) are \(X=(vx-y)/(v-u)\) and \(Y=(y-ux)/(v-u)\). Substituting \((1-\bar u v)\langle X,Y\rangle_\eph\) for the pairing in \eqref{comparison} gives
+\begin{equation}\label{energy}
+ Q_l(x,y)=
+ \frac{\cos\gamma\,(\langle x,x\rangle_\eph+\langle y,y\rangle_\eph)
+ -2\real(\bar u\expo^{-\ii\gamma}\langle x,y\rangle_\eph)}
+ {2\sin\gamma}.
+\end{equation}
+Let \(L(z,c)\) be the upper map with equatorial potential \(z\) and polar value \(c\). Then \(x=L(z,c)\), \(y=L(Sz,c')\), where \((Sz)_i=z_{i+q}\). The rotation of the lower phases has already been divided out. With \(\alpha=\pi b/p\), \eqref{stokes} cancels every radial edge and leaves
+\[
+ \langle L(z,c),L(z,c)\rangle_\eph
+ =\sum_i\left(\tfrac12\cot\alpha\,|z_{i+1}-z_i|^2-\imag(\bar z_i z_{i+1})\right).
+\]
+Polarization removes both polar variables from every term of \eqref{energy}. For \(z_i=p^{-1/2}\zeta^{ji}\) the shift eigenvalue is \(\zeta^{qj}\) and the last form has eigenvalue
+\[
+ E_b(j)=\cot\alpha(1-\cos(2\pi j/p))-\sin(2\pi j/p)
+ =\frac{\cos\alpha-\cos(2\pi j/p-\alpha)}{\sin\alpha}.
+\]
+These modes diagonalize both operators by orthogonality of characters. Thus the diagonal entries of the pulled-back comparison form are \(E_b(j)E_B(qj-al)\), together with two zeros. The sign of \(E_h(j)\) is \(F_h(j)\), since the numerator factors as \(2\sin(\pi j/p)\sin(\pi(j-h)/p)\). Pullback by the surjection onto \(M\) preserves signature. This proves the formula.
+\end{proof}
+
+\prg{The choice for \(q=1\).} Take \(a=b=B=m,\ d=1,\ r=0,\ s=1\). For the first comparison the two signs agree off \(0,m\). For the second, the negative intervals are \(1,\ldots,m-1\) and \(m+1,\ldots,2m-1\). The product vanishes at \(0,m,2m\) and is negative elsewhere. Thus
+\begin{equation}\label{sharp}
+ V_0=p-2,\qquad V_1=-(p-3),\qquad |\T_{0,1;1}|=2p-5 .
+\end{equation}
+For instance, at \(p=7\) the two product rows in order \(j=0,\ldots,6\) are \((0,1,1,0,1,1,1)\) and \((0,-1,-1,0,-1,-1,0)\). Their sums differ by nine.
+
+
+\section{Cutting open an arbitrary triangulation}\label{tree}
+Let the input be a one-vertex triangulation of \(Y=L(p,q)\) with \(t\) tetrahedra. Its face pairing graph \(G\) has one vertex per tetrahedron and one edge per face pair. It is connected and four-regular, counting a loop twice. Glue only along a spanning tree. Starting at the root we attach each new tetrahedron along one triangle. The result is a ball \(K\) with all vertices and edges on its boundary. Indeed the attachment replaces one boundary triangle by the three triangles meeting a new vertex. The boundary is an ordinary simplicial sphere with \(t+3\) vertices and \(2(t+1)\) triangular faces. There are \(t+1\) unglued pairs.
+
+Give one lift of the original vertex phase one and extend by \(\chi\). Lift \(K\) as a whole. Write \(C\) for the set of phases on its old vertices. Ratios of elements of \(C\) generate the \(p\)-th roots of unity, because every old edge occurs in \(K\) and the one-vertex edge loops generate the fundamental group. Call an old edge zero if its two phases agree. An unglued pair is fixed if its transition \(h=1\), and active otherwise. Let \(F\) be the number of fixed pairs and \(K_a=t+1-F\).
+
+\subsection{Three distinct phases and zero edges}
+At least one boundary face has three distinct phases. To see this, record the ratios along oriented edges as exponents of \(\zeta\) in \([-m,m]\), obtaining an integral cochain \(c\). It represents the character modulo \(p\). Each face sum is \(0\) or \(\pm p\). If all vanished, \(c\) would be an integral cocycle, hence zero since \(H^1(Y;\Z)=0\) and there is one vertex. This contradicts faithfulness. A nonzero sum requires three distinct phases. Since \(\dd^2 c=0\), the dual edges of the faces with nonzero sum form a nonempty even subgraph, which cannot lie in a tree.
+
+Bisect each zero edge with common phase \(u\), giving its midpoint phase \(-u\). This divides a two-phase face in two. On a monochromatic face join a center of phase \(\mathrm i u\) to the six boundary vertices. Keep three-phase faces intact. These rules commute with rotation. Since \(p\) is odd, the third corner of a two-phase face has phase different from \(-u\), so every small triangle is admissible. One triangulation works for all spanning trees. Subdivide all faces as above and cone each tetrahedral boundary from an interior point of generic phase. Lifting \(K\) as a whole gives transition one on tree faces and internal radial faces. Ball reduction as in Proposition \ref{inv} eliminates these pairs together, leaving the subdivided \(\partial K\) and its pairing.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small,scale=.96]
+\foreach \X/\n/\lft/\rgt/\ap in {0/1/a/b/c,4.6/2/a/a/b,9.2/6/a/a/a}{
+\begin{scope}[xshift=\X cm]
+\coordinate (A) at (-1.45,0);\coordinate (B) at (1.45,0);\coordinate (C) at (0,2.18);
+\fill[jade!6] (A)--(B)--(C)--cycle;
+\draw[solidline] (A)--(B)--(C)--cycle;
+\node[below left] at (A) {$\lft$};\node[below right] at (B) {$\rgt$};\node[above] at (C) {$\ap$};
+\ifnum\n=2 \draw[arcA] (0,0)--(C);\fi
+\ifnum\n>1 \fill[rust] (0,0) circle (2.2pt);\fi
+\ifnum\n=6
+\foreach \u/\v in {0/0,-.725/1.09,.725/1.09,-1.45/0,1.45/0,0/2.18}{\draw[arcA] (0,.727)--(\u,\v);}
+\foreach \u/\v in {0/0,-.725/1.09,.725/1.09,0/.727}{\fill[rust] (\u,\v) circle (2.2pt);}
+\fi
+\node[ink] at (0,-.69) {$1\longmapsto\n$};
+\end{scope}}
+\end{tikzpicture}
+\caption{Old corner labels denote phases, with different letters distinct. Dots mark new vertices. The last subdivision contributes five new pairs per active original pair, three from edge occurrences and two more from the center.}
+\label{subdiv}
+\end{figure}
+Let \(z_0\) count zero edges of the original closed triangulation, \(f_0\) count unglued pairs with all three phases equal, and \(f_a\) count the active ones among the latter. Thus \(w=z_0+f_0\) is the number of new boundary vertex orbits after all identifications. For each zero edge \(e\) let \(c_e\) count occurrences in original active pairs, reading one side per pair with multiplicity. Traversing the edge link multiplies the transitions, inverted when needed, to one. Tree transitions are one, so \(c_e\ne1\). Set
+\begin{equation}\label{counts}
+ \begin{aligned}
+ P&=\sum_{c_e>0}(c_e-2)\ge0,\qquad
+ H=\sum_{c_e>0}(c_e-1)+f_a,\\
+ N_a&=K_a+\sum_e c_e+2f_a,\qquad N_a-2H=K_a-P .
+ \end{aligned}
+\end{equation}
+Here \(N_a\) counts the active small pairs by Figure \ref{subdiv}. If only fixed pairs are glued, the new vertices have \(w+H\) orbits. Indeed cutting a cyclic edge link at \(c_e>0\) active occurrences leaves \(c_e\) intervals for the midpoint, whereas no cuts leave one orbit. Each active center has two copies.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.9,font=\small]
+\begin{scope}
+\foreach \a in {0,45,...,315}{\draw[ink!35] (0,0)--(\a:1.32);}
+\draw[solidline] (0,0) circle (1.32);
+\foreach \a in {0,135,225}{\draw[rust,very thick] (\a:1.12)--(\a:1.52);}
+\node[ink,fill=white,inner sep=2pt] at (0,0) {$e$};
+\end{scope}
+\draw[solidline,->] (2.1,0)--(4.0,0) node[midway,above] {$c_e=3$};
+\begin{scope}[xshift=7cm]
+\foreach \a/\b/\k in {0/135/1,135/225/2,225/360/3}{
+\draw[arcA] ({\a+6}:1.32) arc ({\a+6}:{\b-6}:1.32);
+\node at ({(\a+\b)/2}:.85) {$z_{\k}$};
+\fill[rust] ({\a+6}:1.32) circle (1.8pt);
+\fill[rust] ({\b-6}:1.32) circle (1.8pt);}
+\end{scope}
+\end{tikzpicture}
+\caption{A transverse link of a zero edge. Three active occurrences (heavy ticks) cut the link into three intervals. The midpoint potential can take one value on each interval before those pairs are reglued. This edge contributes two to \(H\) and one to \(P\).}
+\end{figure}
+
+\subsection{Which face vectors come from global potentials?}
+Write \(M\) for the spherical image of the subdivided boundary. With indices modulo \(p\), set
+\[
+ \delta_j=\ind_{\{j\notin\{0,1\}\}},\qquad k_l=\delta_l+\delta_{l+d}.
+\]
+\begin{lem}\label{lift}
+\(M\cap N_j\) consists of the outputs of potentials on the lifted boundary vertices with \(z_{gi}=\chi(g)^jz_i\). It has dimension \(w+\delta_j\).
+\end{lem}
+\begin{proof}
+One inclusion follows from \eqref{ell}. Conversely extend a vector in the intersection to the lifted balls by the character \(\chi^{j+1}\). The matching rule in \(N_j\) means that adjacent balls now give exactly the same output on each common small face in the cover. In each ball separately choose a potential preimage. The difference across a face is then \(A_0+B_0u\) on its three vertices, with uniquely determined coefficients. This uses the actual phases in the cover, so no extra transition factor is inserted.
+
+The coefficient pairs form an additive cocycle on the dual two-skeleton. Around each small edge the differences telescope at both endpoints, whose phases are distinct, so both coefficient sums vanish. These are sufficient relations. A closed dual path in the universal cover bounds a disc. Put the disc in general position away from vertices and transverse to edges. Removing little discs at the edge intersections resolves the boundary word into edge circuits and backtracking. Indeed, cut along disjoint arcs from the inner boundary circles to the outer circle. The resulting disc misses all edges, so the preimages of open faces are disjoint arcs and circles. The circles miss the boundary and the endpoints of each arc record opposite crossings. Cancelling pairs from the innermost arcs outward expresses the original loop as a product of conjugates of edge circuits. Recording each occurrence separately allows repeated incidences.
+
+Integrate the cocycle from a base ball and subtract the resulting affine functions on the balls. The corrected potentials agree across faces, hence at each vertex by connectivity of its link. To impose equivariance replace \(z_i\) by
+\[
+ \frac1p\sum_{g\in\pi_1Y}\chi(g)^{-j}z_{gi}.
+\]
+Each summand gives the original output, since rotating all phases adds one power in \eqref{ell}. This proves surjectivity. There are \(1+w\) vertex orbits on these boundaries. The kernel is a single common \(A_0+B_0u\) by propagation across faces. Its equivariant dimension is one for \(j=0,1\), zero otherwise. The interior cone point has been removed and contributes no variable.
+\end{proof}
+
+
+\subsection{Removing the subdivision variables}
+Write \(W_l,R_l,Q_l\) for the domain, radical and form of the triple \(M,N_l,N_{l+d}\). Let
+\[
+ I=N_l\cap N_{l+d},\qquad g_0=\dim(M\cap I).
+\]
+Because \(d\) is a unit, \(I\) is just the graph on the fixed pairs, zero elsewhere, independent of \(l\). On active pairs the two lines span the coordinate plane. By Lemmas \ref{radical} and \ref{lift},
+\begin{equation}\label{wr}
+ \dim W_l=N_a+g_0,\qquad \dim R_l=2w+k_l-g_0 .
+\end{equation}
+
+Let \(J\) be the image of potentials zero on old vertices and identified only across fixed pairs on new vertices. Then \(\dim J=w+H\), since an affine kernel vector vanishing at two distinct old phases vanishes everywhere. We have \(J\subset W_l\), as fixed pairs satisfy the matching rule.
+
+\begin{lem}\label{isotropic}
+\(J\) is totally isotropic for every \(Q_l\).
+\end{lem}
+\begin{proof}
+First work on a single side of an original triangle. Sum \eqref{stokes} over its small faces. Along an unsplit edge both potentials are zero. On a split edge the old endpoints have the same phase and both have potential zero, so the two directed edge contributions through the midpoint cancel. Thus the local image of arbitrary new potentials with old values zero is totally isotropic for the signed face pairing, by polarization.
+
+Under the face matching the local images on the two sides are the same subspace of the small-face coordinates. Indeed the phase lists differ by a common rotation and the signs are reversed. On an active pair the splitting into the two graphs uses the same two-by-two inverse matrix on every small face. Each component on either side is therefore still in this local subspace. Its pairing with the other component is zero. On fixed pairs put the whole vector in the first graph. Summing proves the lemma.
+\end{proof}
+
+By Lemma \ref{lift}, modulo \(J\) the radical is generated by the old powers \(u^j\) for \(j=l,l+d\) with \(\delta_j=1\), extended by zero at new vertices. Indeed all new equivariant directions lie in \(J\), and for \(j=0,1\) we can subtract the affine kernel to make the old values zero. A linear combination of the remaining old powers maps into \(J\) exactly when it equals \(A_0+B_0u\) on \(C\). For necessity subtract a preimage defining \(J\) and use Lemma \ref{sphere}. For sufficiency subtract this affine function on the entire sphere. Its values agree on fixed pairs.
+
+Set \(\lambda_l=k_l-\dim((R_l+J)/J)\). A single extra power \(u^j\) cannot equal \(A_0+B_0u\) on \(C\). If \(B_0=0\), the ratio generation property implies \(j=0\). Otherwise the affine image of the unit circle meets it at three distinct points and must coincide with it. Thus \(A_0=0\) and \(j=1\), again impossible. Hence \(\lambda_l\in\{0,1\}\), with loss possible only for \(k_l=2\). In particular \(\dim(J\cap R_l)=2w-g_0+\lambda_l\). Substitution in \eqref{reduction} gives
+\begin{equation}\label{budget}
+\begin{aligned}
+ |\tau_l|\le n_l
+ &=\dim\bigl(J^{\perp_{Q_l}}/(J+R_l)\bigr)\\
+ &=(N_a+g_0)-(2w+k_l-g_0)-2(w+H-2w+g_0-\lambda_l)\\
+ &=t+1-F-P-k_l+2\lambda_l .
+\end{aligned}
+\end{equation}
+In particular, the unknown triple intersection cancels. For the choice in \eqref{sharp}, \(k_0=0,\ k_1=1\), so both losses vanish without any further argument. We obtain
+\begin{equation}\label{key}
+ 2p-5\le 2(t+1-F-P)-1,\qquad t\ge p-3+F+P .
+\end{equation}
+The single subtraction on the right comes from \(u^2\) modulo the affine kernel. Losing it would weaken the dimension estimate at equality.
+
+\subsection{A strict bound for triangulations with several vertices}\label{several}
+For \(L(p,1)\) the signature estimate itself explains why equality requires one vertex. Let the closed triangulation have \(v\ge2\) vertices. Form \(K\) along any dual spanning tree. Give one lift of each original vertex phase one and extend by \(\chi\). The old phases are still \(p\)-th roots of unity, so the subdivision and the counts in \eqref{counts} apply unchanged. We need no old face with three distinct phases.
+
+Count an original vertex towards \(k\) if its copies on \(\partial K\) have at least two distinct phases. We claim that
+\[
+ F+2k\ge4.
+\]
+Some face pair is active. Otherwise the transition product along every closed dual walk would be one, contradicting faithfulness of \(\chi\). Dual walks suffice since a loop may be moved off the edges and vertices and made transverse to the faces. Corresponding corners across an active pair have different phases, so \(k\ge1\). If \(k=1\), choose another original vertex. Every face containing a copy of it is fixed. There are at least three such boundary faces. Each vertex of the root tetrahedron belongs to three faces. Each attachment replaces a lost face at an old corner by two faces at that corner and introduces a vertex on three faces. Three distinct faces require at least two pairs, giving \(F\ge2\).
+
+Take \(l=0,1\) and \(d=1\). The construction of potentials in Lemma~\ref{lift} works orbit by orbit, with \(v+w\) parameters for each exponent. The constant potential at \(j=0\) and the phase potential at \(j=1\) each give a kernel direction. Hence
+\[
+ \dim(M\cap N_j)\le v+w-1+\delta_j,\qquad
+ \dim W_l+\dim R_l\le N_a+2(v+w)-2+l .
+\]
+The second estimate follows from Lemma~\ref{radical}. The two occurrences of \(g_0\) cancel as before.
+
+Enlarge the totally isotropic space \(J\) of Lemma~\ref{isotropic} to \(J_l^+\). Keep the \(w+H\) parameters on new vertices, with equal values across fixed faces. On the copies of each original vertex allow an independent multiple of \(u^l\). For each of the \(k\) vertices with several phases allow a second term in \(u^{l+1}\). Extend each term by zero off its orbit. Its output lies in \(M\cap N_l\) or \(M\cap N_{l+1}\), hence in the radical. For \(J\) the old values still vanish and the fixed faces still match. The same facewise cancellation applies, so \(J_l^+\) is still totally isotropic. Two different phases on one orbit make its two powers independent as potentials. Passing to outputs loses at most the two dimensions of the affine kernel. Thus
+\[
+ \dim J_l^+\ge w+H+v+k-2 .
+\]
+Using \(\dim(J_l^+\cap R_l)\le\dim R_l\) in \eqref{reduction} and substituting \eqref{counts} gives
+\[
+ |\tau_l|\le \dim W_l+\dim R_l-2\dim J_l^+
+       \le t+1-F-P+2+l-2k .
+\]
+Adding the two estimates and applying \eqref{sharp} yields
+\[
+ t\ge p-6+F+P+2k\ge p-2 .
+\]
+Thus a triangulation with several vertices requires at least one more tetrahedron than the target \(p-3\) in \eqref{key}.
+
+\section{Equality and the face pairing graph}\label{equal}
+Equation \eqref{key} and Section~\ref{several} treat triangulations with one and with several vertices, respectively. Together with the layered construction they give \(c(L(p,1))=p-3\), and equality requires one vertex.
+
+For general parameters we retain the following one-vertex reduction. The lens spaces under consideration are closed, orientable and irreducible, hence \(P^2\)-irreducible. Indeed an embedded sphere lifts to disjoint spheres in \(S^3\). An innermost ball bounded by one of them has disjoint translates and projects to a ball. A two-sided projective plane is excluded by orientability. The exceptional spaces \(S^3,\mathbb{RP}^3,L(3,1)\) are excluded by the order. Thus every minimizing triangulation has one vertex by \cite[Lemma 2.2.2]{Bur}.
+
+We isolate a criterion that will also be useful for other \(q\). Define
+\begin{equation}\label{D}
+ \Dlt=\frac{|V_r-V_s|+k_r+k_s}{2}-1 .
+\end{equation}
+\begin{prop}\label{rigid}
+Suppose a minimizing triangulation has \(t=\Dlt\ge3\), and \(\lambda_r=\lambda_s=0\) for every spanning tree. Then it is the standard minimal layered triangulation.
+\end{prop}
+\begin{proof}
+\prg{Opposite signs.} For any tree, \(|V_r-V_s|\le n_r+n_s\) forces \(F=P=0\) by \eqref{budget}. Every pair is active, \(W_l=M\), \(g_0=0\), and \(c_e\) is zero or two. Hence \(H\le w\), and
+\[
+ 2w=\dim(J\cap R_l)\le\dim J=w+H\le2w\qquad(l=r,s).
+\]
+Thus \(J\subset R_l\). Both forms attain their signature bounds, with opposite signs since \(n_l=t+1-k_l>0\). On \(M\) itself they are semidefinite with opposite signs.
+
+\prg{A leaf test.} Suppose a vertex \(v\) of \(G\) has no loop and \(G-v\) is connected. Choose a tree of \(G-v\), then attach \(v\) by any one of its four faces. In the ball the corner opposite that face occurs only in the leaf tetrahedron. Put potential one there and zero everywhere else, including the subdivision vertices. Call its output \(x\).
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small]
+\fill[ink!6,rounded corners] (-1.3,-1.25) rectangle (1.3,1.25);
+\node at (-.3,0) {$G-v$};
+\foreach \a/\b in {.92/.92,.92/.32,.92/-.32,.92/-.92}{\node[pt] at (\a,\b) {};}
+\draw[arcA] (.92,.92)--(3.18,0);
+\foreach \b in {.32,-.32,-.92}{\draw[arcB] (.92,\b)--(3.18,0);}
+\node[pt,label=right:$v$] at (3.18,0) {};
+\node[jade,above] at (2.45,.52) {$f$};
+\begin{scope}[xshift=7.5cm]
+\coordinate (a) at (-1.58,-.58);\coordinate (b) at (1.55,-.58);
+\coordinate (c) at (.35,-1.23);\coordinate (d) at (0,1.34);
+\fill[jade!15] (a)--(b)--(c)--cycle;
+\draw[arcA] (a)--(c)--(b);\draw[jade,dashed] (a)--(b);
+\draw[solidline] (a)--(d)--(b) (d)--(c);
+\fill[rust] (d) circle (2.5pt);
+\node[above,rust] at (d) {$1$};
+\node[jade] at (-.25,-.84) {$f$};
+\foreach \j in {a,b,c}{\node[below] at (\j) {$0$};}
+\end{scope}
+\end{tikzpicture}
+\caption{The solid edge attaches \(v\) to the tree along \(f\). The other three edges go back to the rest of the graph. Only one side of each unglued pair can see the potential at the tip.}
+\label{leaf}
+\end{figure}
+
+Each original pair has support on at most one side, since \(v\) has no loop. Multiplying all second-side coordinates of the pair by \(h^{s-r}\) carries its two comparison lines at \(r\) to those at \(s\). This is an isometry, and on this particular pair's input it acts by a single unit scalar. Uniqueness of the splitting on active pairs gives identical contributions to \(\imag[b,c]\). This argument is made in the ambient coordinate planes and does not require the isometry to preserve \(M\). Thus \(Q_r(x)=Q_s(x)\). Opposite semidefiniteness forces both values to vanish, hence \(x\in R_r\cap R_s\).
+
+Fix \(l=r\). By Lemmas \ref{radical}, \ref{lift} and \ref{sphere}, the potential at every old vertex of the ball must therefore equal
+\begin{equation}\label{columns}
+ A_0+B_0u+C_1u^l+C_2u^{l+d}.
+\end{equation}
+The last two terms are the two global potentials at the single old vertex orbit. The first two account for the ambiguity of the spherical preimage. For a fixed lift of \(v\) form the matrix with rows \((1,u_i,u_i^l,u_i^{l+d})\) at its four corners. Changing the lift multiplies columns by nonzero scalars. Attaching successively by each of the four faces puts all four coordinate vectors in the column space of this same matrix. Its rank must be four. For \(q=1\) and the choice \eqref{sharp} there are only two distinct columns, an immediate contradiction.
+
+\prg{The full rank case.} If a loopless non-cut vertex exists, there are at least two. Indeed all cuts have even size by four-regularity. At a loopless cut vertex the incident edges split into two pairs leading to the two components after deletion. A simple cycle must leave by the mate of the edge by which it entered. At a vertex with a loop a cycle arriving from elsewhere also has only one exit. If \(v\) were the sole exception, a first edge from \(v\) would force the entire return of any simple cycle. But connectivity of \(G-v\) allows any of the other three edges as last edge, including a parallel return.
+
+Make another such vertex \(v'\) the leaf. Its potential vanishes at all four corners of \(v\), where the matrix just proved invertible remains invertible. Hence all coefficients in \eqref{columns} are zero, contradicting the value one at the new tip. Thus every loopless vertex is a cut vertex.
+
+\prg{Excluding longer cycles.} The graph has no bridges. The forced exits above show that each edge belongs to exactly one simple cycle. No path off a cycle can join two different vertices of it with interior disjoint from it, since this would create a second cycle through an edge. Consequently any two different edges of one cycle disconnect the graph when removed.
+
+Suppose three distinct edges lie on one such cycle. For any two, sum the oriented tetrahedra on one side of the cut. Their boundary consists of the corresponding two faces with signs. Taking the boundary again shows that the signed edge boundaries of the faces coincide up to overall sign. A repeated edge in a face must be traversed with equal signs, by the one-face cone prohibition \cite[Lemma 2.2.4]{Bur}. Thus, after orienting each face suitably, all three have the same multiset of directed edges. There are at most two cyclic orders. Two distinct faces have identical cyclic words.
+
+They cannot have all three edge names equal \cite[Lemma 2.2.1]{Bur}. Choose a common corner between consecutive distinct names. The two corner sectors joined along these two directed edges form a two-face cone. Their inner edges are distinct, so its interior has no transverse self-intersection. Any further identifications involving the outer edges are allowed in \cite[Lemma 2.2.3]{Bur}. This contradicts minimality. The three cited lemmas apply because \(t\ge3\).
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small]
+\foreach \x/\k in {0/1,4.3/2}{
+\begin{scope}[xshift=\x cm]
+\fill[ink!4] (-1.24,0)--(1.24,0)--(0,1.68)--cycle;
+\draw[solidline] (1.24,0)--(-1.24,0);
+\draw[arcA,->] (-1.24,0)--(0,1.68) node[midway,left] {$a$};
+\draw[arcB,->] (0,1.68)--(1.24,0) node[midway,right] {$b$};
+\draw[solidline,->] (.6,0)--(-.24,0);
+\node[below] at (0,0) {$c$};
+\node at (0,.57) {$f_{\k}$};
+\draw[ink] (0,1.68) ++(235:.46) arc(235:305:.46);
+\end{scope}}
+\draw[solidline,->] (6.2,.65)--(7.65,.65);
+\begin{scope}[xshift=9.55cm]
+\draw[arcA,->] (-1.30,.65)--(0,.65) node[midway,above] {$a$};
+\draw[arcB,->] (0,.65)--(1.30,.65) node[midway,above] {$b$};
+\draw[solidline] (-1.30,.65) .. controls (-.88,2.04) and (.88,2.04) .. (1.30,.65)
+ .. controls (.88,-.74) and (-.88,-.74) .. (-1.30,.65);
+\node[pt] at (0,.65) {};
+\node at (0,1.25) {$f_1$};\node at (0,.05) {$f_2$};
+\end{scope}
+\end{tikzpicture}
+\caption{The two-face cone. Match the two \(a\) edges and the two \(b\) edges in the indicated directions, with \(a,b\) distinct even after forgetting directions. The dot on the right is the common corner. Only the two inner edge identifications are shown.}
+\end{figure}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.94,font=\small]
+\foreach \j in {0,1,2,3}{\draw[solidline] (2*\j,0) to[bend left=23] (2*\j+2,0);\draw[solidline] (2*\j,0) to[bend right=23] (2*\j+2,0);}
+\draw[arcA] (0,0) .. controls (-1.65,1.55) and (-1.65,-1.55) .. (0,0);
+\draw[arcB] (8,0) .. controls (9.65,1.55) and (9.65,-1.55) .. (8,0);
+\foreach \j in {0,...,4}{\node[pt] at (2*\j,0) {};}
+\draw[->,jade,thick] (.3,-.9)--(7.7,-.9);
+\end{tikzpicture}
+\caption{The remaining graph, drawn with five tetrahedra. Leave the right loop unglued. The left loop starts the solid torus and each double edge adds a layer. The right loop gives the closing fold.}
+\end{figure}
+\prg{Recovering the layers.} Only loops and double edges remain. Suppress loops and replace each double edge by one edge. The resulting tree has maximum degree two, hence is a path. Restoring the edges gives a doubled path with a loop at each end. Keep the last loop unglued. Starting from the other loop, the one-ended chain theorem and its inductive proof \cite[Theorem 3.1.5]{Bur} give a standard layered solid torus before closing. On the two-triangle torus the three edge names occur in the same cyclic order on both oriented triangles, with the directions reversed along matched edges. This follows also from the square with opposite sides identified and one diagonal. An orientation-reversing gluing of the faces therefore permutes the names oddly, fixing one and transposing the other two. This is precisely folding. Minimality now implies minimality in the layered class, where uniqueness was recalled in Section 1.
+\end{proof}
+\begin{proof}[
+Completion of Theorem \ref{main}]
+For \(p\ge7\), \eqref{sharp} gives \(\Dlt=p-3\), and \eqref{key} holds for every tree with no loss. Apply Proposition \ref{rigid}. For \(p=5\), the lower bound gives two tetrahedra, and Appendix \ref{small} gives at most one two-tetrahedron candidate with first homology of order five. The layered example realizes it.
+\end{proof}
+
+
+\section{Controlling dependence for arbitrary parameters}\label{general}
+\begin{thm}\label{generic}
+For odd \(p\ge5\), units \(q,a,d\) modulo \(p\), and \(r\ne s\bmod p\), every one-vertex triangulation of \(L(p,q)\) satisfies \(t\ge\Dlt\) with \(\Dlt\) as in \eqref{D}. A minimizing triangulation with \(t=\Dlt\ge3\) is the standard minimal layered triangulation. Consequently \(\Dlt=t_L\ge3\) gives minimality and uniqueness, while \(\Dlt=t_L-1\ge3\) gives minimality.
+\end{thm}
+
+The issue in \eqref{budget} is that one linear dependence restores two dimensions. We show that at most one comparison loses a direction and that this requires \(F+P\ge2\).
+
+\begin{lem}\label{torsion}
+If \(\lambda_l=1\), then \(2l+d\equiv1\) and \(d^2\equiv1\pmod p\). In particular \(d=\pm1\bmod p\) gives no loss.
+\end{lem}
+\begin{proof}
+Both powers are extra and there is a relation
+\begin{equation}\label{relation}
+ Uu^l+Vu^{l+d}=A_0+B_0u\quad(u\in C),\qquad UV\ne0 .
+\end{equation}
+On an active three-phase pair apply it at the three \(u_i\) and again at \(hu_i\). The coefficient determinant \(UVh^l(h^d-1)\) is nonzero. Each power is therefore affine on that triple. By the circle argument each is constant or a rotation of \(u_i\). They cannot have the same type since \(d\) is a unit. If the first is constant, compare the constant and linear coefficients on both sides to obtain \(h^l=h^{l+d-1}=1\). For the reverse types, \(h^{l-1}=h^{l+d}=1\). Thus
+\[
+ h^{2l+d-1}=h^{d^2-1}=1 .
+\]
+Fixed and tree pairs also satisfy these equations. We need the transitions on three-phase faces collectively to detect order \(p\). The integral cochain \(\dd c/p\) from Section \ref{tree} represents the connecting image of \(c\bmod p\) for \(0\to\Z\xrightarrow{p}\Z\to\Zp\to0\). The connecting map is an isomorphism since \(H^1(Y;\Z)=0\) and \(H^2(Y;\Z)\cong\Zp\). The latter identification is by Poincaré duality. Hence the dual integral one-cycle is a generator of \(H_1(Y;\Z)\). It is supported on three-phase faces. Multiplying their transitions with the cycle multiplicities computes the character on this generator, possibly inverted according to crossing convention. Indeed the integral cycle splits into oriented closed walks with multiplicities. On each walk lift the crossings successively. The changes from the chosen block lifts cancel around the walk. The product has order \(p\), proving both congruences. For \(d=1,-1\) they give \(l=0,1\), respectively, contradicting \(k_l=2\).
+\end{proof}
+
+\begin{lem}\label{free}
+For each \(j\not\equiv0,1\), some original face on the boundary of \(K\) has three distinct phases on which \(u^j\) is not affine in \(u\).
+\end{lem}
+\begin{proof}
+Otherwise the property of admitting affine interpolation propagates across the whole tree, working from leaves inwards. If three faces of a tetrahedron have it, the fourth does too. With four distinct phases use the common edge to identify the functions. With three phases the same triple occurs twice, and with at most two phases there is nothing to check. Changing lifts preserves the property.
+
+Write edge values additively in \(\Zp\). Put \(H_1'=\ker j\) and \(H_2'=\ker(j-1)\) for multiplication on this group. These proper subgroups intersect trivially. The circle argument places all three edges of each three-phase face in a single subgroup. Every other face has directed values \(0,b,-b\). If a value \(b\) outside both subgroups occurs, assign \(1,-1\) to all edges of values \(b,-b\) respectively, zero to the rest. Oddness makes this well defined. The result is a nonzero integral cocycle, impossible as before.
+
+Therefore all values lie in the union, and each subgroup must supply a nonzero value to generate the cyclic group. Map each edge generator to its value in the corresponding factor of \(H_1'*H_2'\), sending zero to the identity. Every triangular relation holds in one factor. The one-vertex presentation gives a homomorphism from the cyclic fundamental group whose image contains nonidentity elements of both factors. Their commutator is a nonempty reduced word, a contradiction.
+\end{proof}
+
+\begin{proof}[
+Proof of Theorem \ref{generic}]
+Since \(p\) is odd and \(r\ne s\), Lemma \ref{torsion} implies \(\lambda_r+\lambda_s\le1\). Suppose \(\lambda_l=1\). Every active three-phase pair admits affine interpolation of both powers by \eqref{relation}. By Lemma \ref{free} there must be a fixed three-phase pair. If \(F=1\), this sole pair has not been subdivided. Then \(g_0=0\), as we now verify.
+
+The subdivided boundary is a simplicial two-sphere. On removing any two triangles the remaining faces cover all vertices and are connected by edge adjacency. Indeed removal of the first gives a triangulated disc with a triangular boundary. The second has at most one boundary edge. If it has one, detour around its opposite interior vertex to connect its remaining neighbors. Otherwise it has at most one boundary vertex, since two would already be joined by a boundary edge. Detours around the two interior vertices connect all its neighbors. Each vertex originally has at least three incident faces. A vector of \(M\cap I\) vanishes off the removed pair, so a single affine function propagates over all vertices and the vector is zero.
+
+If also \(P=0\), then \(H\le w\), whereas \(2w+1=\dim(J\cap R_l)\le w+H\), impossible. Thus any loss requires \(F+P\ge2\). By \eqref{budget},
+\begin{equation}\label{gap}
+ t\ge\Dlt+F+P-\lambda_r-\lambda_s\ge\Dlt .
+\end{equation}
+Equality \(t=\Dlt\) forces both losses to vanish for every tree. Apply Proposition \ref{rigid}. Finally if \(\Dlt=t_L-1\ge3\), a triangulation minimizing below \(t_L\) would realize equality and be layered, contradicting the minimum in that class.
+\end{proof}
+
+
+\section{Evaluation for the stated families}\label{application}
+Write \(P_h=1-F_h\). It takes value one at \(0,h\), two strictly between them and zero elsewhere. For \(x=al\bmod p\) let
+\begin{equation}\label{interval}
+ \mathcal C(x)=\sum_{j=0}^b P_b(j)P_B(qj-x),\qquad V_l=p-2b-2B+\mathcal C(x).
+\end{equation}
+The second equality follows by expanding \eqref{F}, since \(q\) permutes the residues. One counts \(qj\) on the forward cyclic interval from \(x\) to \(x+B\). Start with weight four, halving separately for \(j=0,b\) and for either interval endpoint.
+
+\subsection{Two and three as second parameter}
+Write \(p=2qn+e\), \(e=\pm1\). For \(n\ge2\) take \(a=qn,b=n\), both units as \(2a=p-e\). Put \(x=ar,\ y=as\) modulo \(p\). The following table displays the two cyclic intervals by their endpoints.
+\begin{center}\small
+\begin{tabular}{ccccccl}
+\toprule
+\(q\)&\(e\)&\((r,s,d)\)& \(B\)& \([x,x+B]\)& \([y,y+B]\)&\(k_r+k_s\)\\
+\midrule
+2&\(-1\)&\((1,2,1)\)&\(2n\)&\([2n,1]\)&\([1,2n+1]\)&3\\
+2&\(1\)&\((1,2,1)\)&\(2n\)&\([2n,4n]\)&\([4n,2n-1]\)&3\\
+3&\(-1\)&\((2,3,1)\)&\(3n\)&\([1,3n+1]\)&\([3n+1,2]\)&4\\
+3&\(1\)&\((-4,-1,3)\)&\(3n-1\)&\([2,3n+1]\)&\([3n+1,6n]\)&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \(q=2\) the first interval contains \(j=n\) with weight one and, for \(e=-1\), \(j=0\) with weight two. The second contains \(1,\ldots,n\) or \(0,\ldots,n-1\), respectively in table order, with total \(4n-2\). For \(q=3\) the first contains \(1,\ldots,n\), giving \(4n-2\), and the second contains only \(j=0\) with weight two for \(e=-1\), nothing for \(e=1\). Thus
+\[
+ \Dlt=
+ \begin{cases}
+ 2n+(e-3)/2 & q=2,\\
+ 2n+(e-1)/2 & q=3 .
+ \end{cases}
+\]
+These equal \(t_L\) by the continued fractions \([2n-1,2]\), \([2n,2]\), \([2n-1,1,2]\), \([2n,3]\) in table order. Apply Theorem \ref{generic} for \(t_L\ge3\). For the remaining \(p=5,7\), the two parameters \(2,3\) are inverses up to sign. The layered examples use one and two tetrahedra respectively, and Appendix \ref{small} proves minimality and uniqueness.
+
+\subsection{Two unbounded parameters}
+Here write \(q=2m\), with \(m\ge2\) now denoting half of \(q\). Set \(p=qL+e\), \(L=2n-e\ge3\), \(e=\pm1\), and take
+\[
+ b=\frac{(q-1)L+e}{2},\qquad a=B=mL+e,\qquad d=1 .
+\]
+Indeed \(2qb=(q-1)p+e\) and \(2a=p+e\), so the required congruences and unit conditions hold. Specify \(r,s\) by \(x=ar,y=as\). With \(d=1\), \(k_l\) can be read off by counting how many of \(al,al+B\) are outside \(\{0,B\}\).
+
+\prg{Plus sign.} Here \(n\ge2\). Take \(x=m,\ y=2m(n-1)\), so \(k_r=k_s=2\). Discard \(j=0\), which contributes nothing. Write \(j=tL+i\). Rows \(0\le t\le m-2\) have \(1\le i\le L\), and the last row \(t=m-1\) has \(1\le i\le n\), ending at \(b\). Then \(qj\bmod p=2mi-t\).
+
+The interval \([m,2mn+1]\) contains exactly \(i=1,\ldots,n\) in each row, strictly inside. The last entry loses two in weight. The interval \([2m(n-1),p-m]\) contains \(i=n,\ldots,L-1\) in each full row and the left endpoint at \(t=0,i=n-1\). In the last row only \(i=n\) contributes. The two exceptional entries each give two. Hence
+\[
+ \mathcal C(x)=4mn-2,\qquad \mathcal C(y)=4(m-1)(n-1)+4 .
+\]
+Equation \eqref{D} gives \(\Dlt=2m+2n-4=L+q-3=t_L\) by \(p/q=[L,q]\). Theorem \ref{generic} applies.
+
+For a check take \(q=4,L=3,p=13\). We have \(a=B=7,b=5\), and \(qj\) runs through \(0,4,8,12,3,7\). On \([2,9]\) the weights are \(0,4,4,0,4,2\), while on \([4,11]\) they are \(0,2,4,0,0,2\). The difference is six, so \(\Dlt=(6+4)/2-1=4\), the size of the layered example.
+
+\prg{Minus sign.} Here \(n\ge1\). Take \(x=0,\ y=2mn-m\), giving \(k_r=0,k_s=2\). The full rows now have \(0\le i\le L-1\), the last \(0\le i\le n\), and \(qj\bmod p=2mi+t\). The interval \([0,2mn+m-1]\) contains \(i=0,\ldots,n\) in every row. The very first and last entries are endpoints of both factors, each contributing one. The interval \([2mn-m,4mn-1]\) contains \(i=n,\ldots,2n-1\) in the full rows and only \(i=n\) in the last, with weight two there. Hence
+\[
+ \mathcal C(x)=4m(n+1)-6,\qquad \mathcal C(y)=4(m-1)n+2 .
+\]
+Now \(\Dlt=2m+2n-4=L+q-5=t_L-1\), using \(p/q=[L-1,1,q-1]\). If \(\Dlt\ge3\) use the last assertion of Theorem \ref{generic}. Otherwise \(m=2,n=1\) and \(L(11,4)\) is covered by \(4\cdot3\equiv1\bmod11\). This completes Theorem \ref{families}. For the minus family in general the argument still permits nonlayered minimizers at \(t_L\).
+
+
+\appendix
+\section{Small triangulations}\label{small}
+The following finite check uses only necessary conditions. It is enough because the layered examples already exist. Orient each of \(n=1,2\) labelled tetrahedra by \(0,1,2,3\). Label a face by its missing corner. An identification between two faces extends uniquely to a permutation sending the missing corner to the other missing corner. It reverses the induced face orientations exactly when the permutation is odd, leaving three choices. There are \(3\cdot3^2=27\) and \(7!!\cdot3^4=8505\) labelled tables, respectively.
+
+Generate matchings by pairing the first remaining face with each other remaining face in turn. For each matching run through the three choices independently. The following steps specify the calculation sufficiently to reproduce it.
+\begin{enumerate}
+\item Require the graph to be connected. Form equivalence classes of corners and of ordered edges under the identifications, taking both orders for each edge. Reject an edge equivalent to its reverse. Let \(v\) be the number of vertex classes and \(e\) half the number of ordered edge classes. Require \(e=v+n\) by Euler characteristic.
+\item Choose one positive direction per edge. For each pair take one face, recording its three successive signed edges as one row of a matrix \(A\) with \(e\) columns. Sum the entries for repeated names. Compute the gcd of the absolute determinants over every choice of \(n+1\) rows and \(n+1\) columns. Retain gcd \(3,5,7\).
+\item Permute the blocks and relabel the four corners of each, using permutations all of the same parity. For each relabelling write each pair with smaller face first in lexicographic block and face order, inverting the map if necessary. Sort the pair list and use the lexicographically least resulting list as orbit key.
+\end{enumerate}
+Indeed \(A^t\) presents the quotient of one-chains by face boundaries. This quotient surjects onto the image of the edge boundary map, free of rank \(v-1\), with kernel \(H_1\). For finite \(H_1\), the rank of \(A\) is therefore \(e-v+1=n+1\), and Smith normal form gives the claimed gcd test. Connectivity forces relabellings to preserve all block orientations or reverse them all. Each row below is one orbit of surviving tables.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+\(n\)&\(|H_1|\)&\(v\)&labelled tables\\
+\midrule
+1&5&1&6\\
+2&3&1&288\\
+2&3&1&144\\
+2&3&2&96\\
+2&5&1&144\\
+2&7&1&288\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the last two rows representatives have the common first three pairs
+\[
+ (0,0,0,1230),\qquad (0,2,1,0132),\qquad (0,3,1,2310)
+\]
+and last pair \((1,1,1,3201)\) and \((1,1,1,1230)\), respectively. Here \((a,f,b,\pi)\) maps face \(f\) of block \(a\) into block \(b\) by the four images of \(0,1,2,3\). The one-block row of order five is realized by \(L(5,2)\), and \eqref{key} excludes it for \(L(5,1)\). No one-block row has order seven or three. The standard two-block example for \(L(3,1)\) therefore gives \(c=2\), outside the formula of Theorem \ref{main} \cite[\S6]{Lay}. We do not infer homeomorphism type from homology alone.
+
+
+\section{A simultaneous improvement from several vertices}\label{many}
+\begin{prop}
+In Theorem \ref{generic} suppose \(p>9\). Let \(S\) be an independent set of loopless vertices of \(G\) with nonempty connected complement. Take a tree of the complement and attach every vertex of \(S\) by a single edge. Assume for this tree that \(\lambda_r=\lambda_s=0\) and that for some \(l=r,s\) either \(k_l\le1\) or the columns \(1,u,u^l,u^{l+d}\) are independent on every four distinct \(p\)-th roots. Then
+\[
+ t\ge\Dlt+|S|.
+\]
+The same holds for an induced forest, taking every forest edge into the tree and one attachment per component, provided every fixed nontree pair meeting \(S\) has three distinct phases. Parallel edges count as a cycle.
+\end{prop}
+\begin{proof}
+Build the complementary ball first. The forest adds \(|S|\) old vertex copies. Allow potentials only on those copies, zero on subdivision points. Every unglued pair has at most one side in \(S\). Every edge name occurs in the complementary ball, since every ball edge has a boundary occurrence and an occurrence on a face in \(S\) has its mate outside \(S\). Thus the phases \(C_0\) on the complementary ball generate all roots by their ratios.
+
+In fact \(|C_0|\ge4\). Otherwise after a translation the directed edge exponents are among \(0,\pm x,\pm y,\pm(x-y)\). With one nonzero value up to sign, that value is a generator. Replacing it by one with the same signs gives a nonzero integral cocycle, since each face sum has absolute value at most three and vanishes modulo \(p\). With at least two values up to sign, encode each edge by a row of \(Z\) chosen from \(0,\pm(1,0),\pm(0,1),\pm(1,-1)\) so that \(Z(x,y)^t\) gives the exponents. Distinct nonzero values up to sign require nonparallel rows. The face boundary matrix \(A\) has full column rank over \(\Q\) by the one-vertex hypothesis and finite homology. Hence \(AZ\) has a nonzero minor of order two. Each minor has absolute value at most nine by expanding each row into three summands. Yet every minor is divisible by \(p\), since \(AZ(x,y)^t=0\bmod p\) and \(\gcd(x,y,p)=1\), by multiplying each two-row system by its adjugate. This is impossible.
+
+For the specified \(l\) projection of these potentials modulo \(J+R_l\) is injective. Indeed membership in that sum would force the old values to have form \eqref{columns} vanishing on \(C_0\). The four-column hypothesis, or the circle argument for one extra column, forces the function to vanish identically. With no extra column two distinct phases suffice.
+
+For an independent set discard each leaf variable touching a fixed unglued pair. For the forest impose zero output on each such pair meeting \(S\), one equation per unsplit face. This costs at most \(F\) dimensions and places the outputs in both domains. Consider a boundary copy of a zero edge \(e\) with at least one still variable endpoint. Its two incident boundary faces lie in \(S\) and are active by the preceding restrictions. Each such copy uses two distinct occurrences counted by \(c_e\), since the other sides are outside \(S\). When \(c_e\ge3\) impose equality of the two endpoint values for every such copy. This costs at most \(\lfloor c_e/2\rfloor\le c_e-2\) dimensions. The remaining potential space \(L_0\) has dimension at least \(|S|-F-P\).
+
+When \(c_e=2\), the two midpoint variables after fixed identifications already map into \(R_l\) for each comparison. The two global midpoint potentials of indices \(l,l+d\) have ratios \(h^l,h^{l+d}\) between the segments across one active cut, distinct as \(h\ne1\). They span both variables. For the other midpoint variables, polarize \eqref{stokes} on each original face. The two edge terms through each midpoint cancel against the old potential because the old endpoints have equal phases and equal values. Face centers contribute no boundary term. As in Lemma \ref{isotropic}, the graph splitting is uniform on each original pair, so the output of \(L_0\) lies in \(J^{\perp_{Q_l}}\) for both comparisons.
+
+The one-sided support argument of Proposition \ref{rigid} gives \(Q_r=Q_s\) on these outputs. Their diagonal image in the two reduced spaces, with the second form negated, is totally isotropic and has dimension \(\dim L_0\) by injectivity in at least one factor. Thus
+\[
+ |V_r-V_s|\le n_r+n_s-2\dim L_0
+ \le 2(t+1-|S|)-k_r-k_s ,
+\]
+as required. The same tree must realize all chosen vertices simultaneously.
+\end{proof}
+
+\section{Finite checks for other parameters}\label{checks}
+For each odd \(7\le p\le317\) use the least representative of \(q\) under sign and inversion. The accompanying file \textsf{witnesses.txt} records a single choice per representative in the order
+\[
+ p,\ q,\ t_L,\ \Dlt,\ t_L-\Dlt,\ b,\ B,\ r,\ s,\ d,\ V_r,\ V_s,\ k_r,\ k_s .
+\]
+The program \textsf{verify.py} regenerates the representative list, checks units and congruences, sums \eqref{F} directly and calculates \(t_L\) by integer division. It also performs Appendix \ref{small}'s enumeration. For these witnesses the counts are
+\[
+\begin{array}{c|rrrr}
+t_L-\Dlt&0&1&2&3\\\hline
+\#&1659&2811&800&10
+\end{array}
+\]
+Except for \((7,2)\), handled in Appendix \ref{small}, the bounds are at least three. Theorem \ref{generic} thus certifies minimality in \(4470\) cases and uniqueness in \(1659\) of them. These counts describe particular witnesses and do not assert optimality of the search. For example \((p,q)=(67,18)\) permits \((b,B,r,s,d)=(4,33,24,44,20)\). The sums are \(5,-3\), with \(k_r=k_s=2\), so \(\Dlt=5\) and \(t_L=7\). Equality at five would force layering. Six is still allowed by this particular calculation. The remaining \(810\) cases illustrate the limitation of this test, independently of what may be known by other methods.
+
+\phantomsection
+\addcontentsline{toc}{section}{\refname}
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{4pt}
+\interlinepenalty=10000
+\bibitem{Bur} B.~A.~Burton, \emph{Face pairing graphs and $3$-manifold enumeration}, J.~Knot Theory Ramifications \textbf{13} (2004), no.~8, 1057--1101. \href{https://doi.org/10.1142/S0218216504003627}{doi:10.1142/S0218216504003627}. \href{https://arxiv.org/pdf/math/0307382}{arXiv:math/0307382v3}.
+\bibitem{HS} W.~Hobkirk and J.~Spreer, \emph{The complexity of $L(3n,1)$}, \href{https://arxiv.org/pdf/2611.41185}{arXiv:2611.41185v1} (2026).
+\bibitem{Lay} W.~Jaco and J.~H.~Rubinstein, \emph{Layered-triangulations of $3$-manifolds}, \href{https://arxiv.org/pdf/math/0603601}{arXiv:math/0603601v2} (2006).
+\bibitem{JRT} W.~Jaco, J.~H.~Rubinstein, and S.~Tillmann, \emph{Minimal triangulations for an infinite family of lens spaces}, J.~Topol. \textbf{2} (2009), no.~1, 157--180. \href{https://doi.org/10.1112/jtopol/jtp004}{doi:10.1112/jtopol/jtp004}. \href{https://arxiv.org/pdf/0805.2425}{arXiv:0805.2425v1}.
+\bibitem{Mn} P.~Mnev, \emph{Lecture notes on torsions}, \href{https://arxiv.org/pdf/1406.3705}{arXiv:1406.3705v1} (2014).
+\bibitem{LP} M.~Lackenby and J.~S.~Purcell, \emph{The triangulation complexity of elliptic and sol $3$-manifolds}, Math.~Ann. \textbf{390} (2024), 1623--1667. \href{https://doi.org/10.1007/s00208-023-02790-9}{doi:10.1007/s00208-023-02790-9}. \href{https://arxiv.org/pdf/2212.04683}{arXiv:2212.04683v1}.
+\end{thebibliography}
+\end{document}
