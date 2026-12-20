@@ -6,7 +6,7 @@ Over the course of a few weeks, with the assistance of OpenAI Codex (from 6.2 to
 
 ## The Conjecture
 
-The [Matveev–Jaco–Rubinstein Conjecture](https://arxiv.org/abs/0805.2425) asserts that every minimal layered triangulation of a lens space is a minimal triangulation among all possible triangulations of that space. Moreover, it is the unique minimal triangulation up to combinatorial isomorphism, except for $S^3$, $\mathbb{RP}^3$, and $L(3,1)$.
+The [Matveev–Jaco–Rubinstein Conjecture](https://arxiv.org/abs/0805.2425) (conjecture 4) asserts that every minimal layered triangulation of a lens space is a minimal triangulation among all possible triangulations of that space. Moreover, it is the unique minimal triangulation up to combinatorial isomorphism, except for $S^3$, $\mathbb{RP}^3$, and $L(3,1)$.
 
 In particular, for every lens space $L(p,q)$ with $p\geq 4$, $0<q<p$, and $\gcd(p,q)=1$, the conjectured minimum number of tetrahedra is
 
