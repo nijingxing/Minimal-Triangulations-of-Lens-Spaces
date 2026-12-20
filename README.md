@@ -2,11 +2,11 @@
 An AI-assisted proposed proof of the Jaco–Rubinstein conjecture on minimal triangulations of lens spaces, developed with OpenAI Codex in a few weeks. Lean 4 formalization in progress. Independent verification pending.
 # Minimal Triangulations of Lens Spaces
 
-Over the course of a few weeks, with the assistance of OpenAI Codex (from 6.2 to 6.3 Astra), I have developed what appears to be a complete proof of the **Jaco–Rubinstein conjecture on minimal layered triangulations of lens spaces**.
+Over the course of a few weeks, with the assistance of OpenAI Codex (from 6.2 to 6.3 Astra), I have developed what appears to be a complete proof of the **The Matveev–Jaco–Rubinstein Conjecture on Minimal Triangulations of Lens Spaces**.
 
 ## The Conjecture
 
-The [Jaco–Rubinstein conjecture](https://arxiv.org/abs/0805.2425) asserts that every minimal layered triangulation of a lens space is a minimal triangulation among all possible triangulations of that space. Moreover, it is the unique minimal triangulation up to combinatorial isomorphism, except for $S^3$, $\mathbb{RP}^3$, and $L(3,1)$.
+The [Matveev–Jaco–Rubinstein Conjecture](https://arxiv.org/abs/0805.2425) asserts that every minimal layered triangulation of a lens space is a minimal triangulation among all possible triangulations of that space. Moreover, it is the unique minimal triangulation up to combinatorial isomorphism, except for $S^3$, $\mathbb{RP}^3$, and $L(3,1)$.
 
 In particular, for every lens space $L(p,q)$ with $p\geq 4$, $0<q<p$, and $\gcd(p,q)=1$, the conjectured minimum number of tetrahedra is
 
