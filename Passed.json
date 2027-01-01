@@ -1,0 +1,108 @@
+{
+  "all_logical_names": 89200,
+  "direct_external_names": 8770,
+  "logical_axioms": {
+    "Classical.choice": 52,
+    "Classical.choice, Quot.sound": 7,
+    "Quot.sound": 701,
+    "none": 3833,
+    "propext": 2929,
+    "propext, Classical.choice": 86,
+    "propext, Classical.choice, Quot.sound": 80132,
+    "propext, Quot.sound": 1460
+  },
+  "direct_external_axioms": {
+    "Classical.choice": 38,
+    "Classical.choice, Quot.sound": 1,
+    "Quot.sound": 184,
+    "none": 2725,
+    "propext": 1180,
+    "propext, Classical.choice": 35,
+    "propext, Classical.choice, Quot.sound": 4063,
+    "propext, Quot.sound": 544
+  },
+  "logical_type_and_body": {
+    "Classical.choice": 73,
+    "Classical.choice, Quot.sound": 3,
+    "Quot.sound": 754,
+    "none": 6337,
+    "propext": 3101,
+    "propext, Classical.choice": 76,
+    "propext, Classical.choice, Quot.sound": 77453,
+    "propext, Quot.sound": 1403
+  },
+  "logical_with_constructors": {
+    "Classical.choice": 77,
+    "Classical.choice, Quot.sound": 7,
+    "Quot.sound": 697,
+    "none": 3636,
+    "propext": 2941,
+    "propext, Classical.choice": 81,
+    "propext, Classical.choice, Quot.sound": 80309,
+    "propext, Quot.sound": 1452
+  },
+  "external_names_traversed": 62861,
+  "axiom_bit_values": {
+    "propext": 1,
+    "Classical.choice": 2,
+    "Quot.sound": 4
+  },
+  "constructor_sensitive": {
+    "local": 3358,
+    "external": 266
+  },
+  "raw_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "logical_names": 89200,
+  "repeated_entries": 108,
+  "repeated_names": 86,
+  "logical_kinds": {
+    "theorem": 63830,
+    "definition": 21777,
+    "inductive": 1154,
+    "constructor": 1285,
+    "recursor": 1154
+  },
+  "principal_local_names": 48815,
+  "definition_comparisons": 1104,
+  "indexed_type_comparisons": 5364,
+  "from_index": 64695,
+  "from_index_with_constructors": 64713,
+  "reading_roots": 40,
+  "unfolded_items": 1104,
+  "layering_definition_in": [
+    "C4"
+  ],
+  "opaque_local_items": [],
+  "logical_constants": 89308,
+  "compiler_helpers": 35,
+  "references_checked": 7739,
+  "reachability": {
+    "value": 2124,
+    "supplementary": 2819,
+    "same-import": 417,
+    "type-or-value": 4
+  },
+  "signature_heads": 1157,
+  "bindings": {
+    "implicit": 19029,
+    "instance": 5768,
+    "explicit": 20859,
+    "result": 5364,
+    "let": 615
+  },
+  "entry": "Lpq.DirectCuts.paper_from_explicit_allocation",
+  "source_units": 6621,
+  "replayed": 6621,
+  "declarations_checked": 5364,
+  "principal_graph_rows": 48818,
+  "inputs": 34,
+  "negative_control": "failed as intended",
+  "dependency_files_checked": 10504,
+  "lean": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+  "builder": "fresh environments with shared imports",
+  "release_hash": "4c9853ccd80c075a35d113bab52caa73dcea5f9e14b3f5e5a1c4938b81b81c8a"
+}

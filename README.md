@@ -1,8 +1,10 @@
-# lens-space-triangulations
-An AI-assisted proposed proof of the Jaco–Rubinstein conjecture on minimal triangulations of lens spaces, developed with OpenAI Codex in a few weeks. Lean 4 formalization in progress. Independent verification pending.
 # Minimal Triangulations of Lens Spaces
 
-Over the course of a few weeks, with the assistance of OpenAI Codex (from 6.2 to 6.3 Astra), I have developed what appears to be a complete proof of the **The Matveev–Jaco–Rubinstein Conjecture on Minimal Triangulations of Lens Spaces**.
+[Manuscript v1.11](Lens-spaces-Lpq-v1.11-EN.pdf) · [TeX](Lens-spaces-Lpq-v1.11-EN.tex) · [Zenodo record for v1.11 and Lean r2](https://doi.org/10.5281/zenodo.25868789)
+
+The manuscript proposes a proof of the Matveev–Jaco–Rubinstein conjecture for lens spaces. On 1 January 2027, the author built and replayed all 6,621 project modules in Lean 4.37.0 using the **r2** package. The main theorem has 34 input positions, including bundled statements from the literature. Independent expert review of the full argument remains pending.
+
+OpenAI Codex (6.2 through 6.3 Astra) developed substantial parts of the mathematical argument, drafted and edited the manuscript, wrote computational code and assisted with the Lean development.
 
 ## The Conjecture
 
@@ -16,18 +18,24 @@ $$
 
 where $E(p,q)$ denotes the sum of the partial quotients in the regular continued fraction expansion of $p/q$.
 
-## Contents and Future Releases
+## Reproduce the Lean check
 
-This repository contains the manuscript presenting the proposed proof of the general conjecture, together with an earlier paper addressing the special case $L(p,1)$. Major mathematical proof, paper editing and computational code are done by Codex.
+Start with the [reproduction guide](Lean-Reproduction-r2.md) and the [complete VM kit](Lens-spaces-Lpq-v1.11-r2-VM.zip). Verify the [kit checksum](Lens-spaces-Lpq-v1.11-r2-VM.zip.sha256) before unpacking it. The manuscript remains at v1.11. The revision r2 identifies the verification package.
 
-A complete formalization in **Lean 4** is currently under development and compilation. The formalization will be made publicly available upon completion.
+| Material | How to use it |
+|---|---|
+| [Standalone Lean source](Lens-spaces-v1.11-r2-Lean-source.zip) · [SHA-256](Lens-spaces-v1.11-r2-Lean-source.zip.sha256) | Inspect the same source archive included in the VM kit. |
+| [Reproduction manifest](REPRODUCTION.json) | Check the pinned toolchain, Mathlib commit and expected coverage. |
+| [Run receipt](Passed.json) | Compare the release hash, build and replay counts, declaration count and negative control. |
+| [Original evidence archive](lpq-v111-r2-evidence-20270101-220125.tar.gz) · [SHA-256](lpq-v111-r2-evidence-20270101-220125.tar.gz.sha256) | Inspect the logs, exit codes, axiom reports and separate main-theorem check. |
+| [Appendix programs](Lens-spaces-Lpq-programs.zip) | Reproduce the finite calculations using the included Python scripts and expected outputs. |
 
-Throughout the formalization process, a collection of reusable definitions, constructions, and formally verified theorems in geometric topology is also being developed. These resources will be released publicly to support further research and formalization efforts in the mathematical community.
+## Verification status
 
-## Verification Status
+The author ran r2 in an isolated Ubuntu 24.04.5 LTS x86-64 virtual machine with Lean 4.37.0, pinned Mathlib and a batch size of 120. The build from source and kernel replay covered all 6,621 project modules. The run checked 5,364 indexed declarations. Both the verifier and the logging process exited with code 0. The negative control changed `n + 3` to `n + 4` and produced the expected type error. This successful run supersedes earlier package failures.
 
-**The proposed proof has not yet been independently verified in its entirety, either by human experts or by a formal proof assistant.**
+The separate check of `Lpq.DirectCuts.paper_from_explicit_allocation` exited with code 0. Lean reported only `propext`, `Classical.choice` and `Quot.sound` as axioms. The theorem still takes 34 inputs. Checking the mathematical interpretation of these inputs and their correspondence to the manuscript remains a separate task.
 
-Although portions of the argument have already undergone computational checks and successful Lean verification, the correctness of the complete proof remains an open question.
+The r2 evidence applies to the general $L(p,q)$ manuscript only. The earlier paper on $L(p,1)$ is a separate work and its verification status is unchanged.
 
-I warmly welcome independent scrutiny, critical feedback, attempts to identify counterexamples or logical gaps, and contributions toward the formal verification of the argument.
+I welcome independent checks, reports of gaps and counterexamples. Please include the manuscript or package version and the relevant statement or log entry.
